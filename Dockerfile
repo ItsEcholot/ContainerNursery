@@ -2,8 +2,8 @@ FROM node:17-alpine
 
 WORKDIR /usr/src/app
 COPY package*.json ./
-RUN npm install --only=production
+RUN npm ci
 
-COPY . .
+COPY build/ .
 EXPOSE 80
-CMD ["node", "build/index.js"]
+CMD ["node", "index.js"]
