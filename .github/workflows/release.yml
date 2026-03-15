@@ -50,7 +50,7 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
-            type=ref,name=${{ github.event.release.tag_name }}
+            type=raw,name=${{ github.event.release.tag_name }}
             type=sha
 
       - name: Set up QEMU
