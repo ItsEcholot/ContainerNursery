@@ -4,8 +4,6 @@ name: Create and publish a Docker image
 # Configures this workflow to run every time a change is pushed to the branch called `release`.
 on:
   workflow_dispatch:
-  push:
-    branches: ['release']
 
 # Defines two custom environment variables for the workflow. These are used for the Container registry domain, and a name for the Docker image that this workflow builds.
 env:
@@ -33,7 +31,6 @@ jobs:
         uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
         with:
           package-manager-cache: false
-        with:
           node-version-file: '.nvmrc'
       - name: Install dependencies
         run: npm ci
