@@ -3,6 +3,8 @@ name: CI
 on:
   push:
     branches: ['main']
+  pull_request:
+    branches: ['main']
 
 permissions: {}
 
@@ -24,3 +26,17 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+  
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version-file: '.nvmrc'
+      - name: Docker compose
+        uses: hoverkraft-tech/compose-action@4894d2492015c1774ee5a13a95b1072093087ec3
+        with:
+          compose-file: ./docker-compose-integration-ci.yml
+      - name: Run IT
+        run: npm run integration
