@@ -33,7 +33,7 @@ echo "Waiting for services to initialize..."
 sleep 2
 
 echo "Check Nginx is running"
-if [ "$(docker inspect -f '{{.State.Running}}' test-nginx)" = "false" ]; then
+if [ "$(docker inspect -f '{{.State.Running}}' test-nginx)" = "true" ]; then
   echo "Nginx did not start"
   exit 1
 fi
