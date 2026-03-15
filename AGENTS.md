@@ -55,13 +55,14 @@ docker run \
 
 ### CI/CD Pipeline
 
-The CI workflow now only runs on manual `workflow_dispatch` trigger. When triggered, it:
+The release workflow automatically triggers when a GitHub Release is created. When triggered, it:
 1. Install dependencies: `npm ci`
 2. Lint: `npm run lint`
 3. Build: `npm run build`
 4. Build multi-arch Docker image with QEMU and Buildx
-5. Push to GitHub Container Registry
+5. Push to GitHub Container Registry with auto-detected tags (latest, version, major.minor, major)
 6. Generate artifact attestation
+7. Publish release on GitHub with container image digest
 
 ## Code Organization
 
@@ -299,14 +300,19 @@ If `config/config.yml` doesn't exist, an empty file is created on first run.
 
 ## Release Process
 
-1. Trigger the CI workflow manually via `workflow_dispatch`
-2. CI workflow:
-   - Lints code
-   - Builds application
-   - Builds multi-arch Docker image with QEMU and Buildx
-   - Pushes to GitHub Container Registry
-   - Generates artifact attestation
-3. Latest tag is pushed after build
+1. Create a GitHub Release with the desired version (e.g., `v1.0.0`)
+2. The release workflow will automatically:
+   - Trigger on release creation
+   - Lint code
+   - Build application
+   - Build multi-arch Docker image with QEMU and Buildx
+   - Push to GitHub Container Registry with tags:
+     - `latest` (always pushed first)
+     - Version from release tag (e.g., `v1.0.0`)
+     - Major.minor version (e.g., `1.0`)
+     - Major version (e.g., `1`)
+   - Generate artifact attestation
+   - Publish release on GitHub with container image digest
 
 ## Deployment Recommendations
 
