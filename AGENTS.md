@@ -48,15 +48,20 @@ docker run \
   ghcr.io/rossmaclean/containernursery:latest
 
 # Build multi-arch image
-./build-multiarch.sh
+# The multiarch build is now handled by the CI workflow using QEMU and Buildx
+# Manual multiarch builds can be done with:
+# docker buildx build --push --platform linux/amd64,linux/arm64 --tag ghcr.io/username/image:latest .
 ```
 
 ### CI/CD Pipeline
 
-The CI workflow runs:
+The CI workflow now only runs on manual `workflow_dispatch` trigger. When triggered, it:
 1. Install dependencies: `npm ci`
 2. Lint: `npm run lint`
 3. Build: `npm run build`
+4. Build multi-arch Docker image with QEMU and Buildx
+5. Push to GitHub Container Registry
+6. Generate artifact attestation
 
 ## Code Organization
 
@@ -294,11 +299,11 @@ If `config/config.yml` doesn't exist, an empty file is created on first run.
 
 ## Release Process
 
-1. Merge to `release` branch
+1. Trigger the CI workflow manually via `workflow_dispatch`
 2. CI workflow:
    - Lints code
    - Builds application
-   - Builds Docker image
+   - Builds multi-arch Docker image with QEMU and Buildx
    - Pushes to GitHub Container Registry
    - Generates artifact attestation
 3. Latest tag is pushed after build
