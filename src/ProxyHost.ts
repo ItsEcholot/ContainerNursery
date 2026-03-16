@@ -171,9 +171,7 @@ export default class ProxyHost {
   }
 
   private startConnectionTimeout(): void {
-    this.connectionTimeoutId = setTimeout(
-      () => this.onConnectionTimeout(), this.timeoutSeconds * 1000
-    );
+    this.connectionTimeoutId = setTimeout(() => this.onConnectionTimeout(), this.timeoutSeconds * 1000);
   }
 
   private resetConnectionTimeout(): void {
