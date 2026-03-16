@@ -5,7 +5,6 @@ services:
       dockerfile: Dockerfile
       context: .
     container_name: container-nursery
-    restart: unless-stopped
     volumes:
       - "./test/integration/config.yml:/usr/src/app/config/config.yml:ro"
       - "/var/run/docker.sock:/var/run/docker.sock"
