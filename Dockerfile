@@ -1,4 +1,4 @@
-FROM node:17-alpine
+FROM node:24-alpine
 
 WORKDIR /usr/src/app
 COPY package*.json ./
