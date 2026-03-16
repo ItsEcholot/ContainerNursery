@@ -26,22 +26,11 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
-  
-  integration:
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          persist-credentials: false
-      - name: Setup Node
-        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
-        with:
-          node-version-file: '.nvmrc'
+
       - name: Docker compose
         uses: hoverkraft-tech/compose-action@4894d2492015c1774ee5a13a95b1072093087ec3
         with:
-          compose-file: ./docker-compose-integration-ci.yml
+          compose-file: ./docker-compose-integration.yml
+          up-flags: --build
       - name: Run IT
         run: npm run integration
