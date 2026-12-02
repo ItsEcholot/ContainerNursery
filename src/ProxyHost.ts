@@ -141,7 +141,10 @@ export default class ProxyHost {
     if (this.containerReadyChecking) return;
 
     this.containerReadyChecking = true;
+    let inFlight = false;
     const checkInterval = setInterval(() => {
+      if (inFlight) return;
+      inFlight = true;
       this.resetConnectionTimeout();
 
       fetch(`http${this.proxyUseHttps ? 's' : ''}://${this.proxyHost}:${this.proxyPort}`, {
@@ -166,7 +169,8 @@ export default class ProxyHost {
             proxyPort: this.proxyPort
           }, 'Target is ready');
         }
-      }).catch(err => logger.debug({ error: err }, 'Container readiness check failed'));
+      }).catch(err => logger.debug({ error: err }, 'Container readiness check failed'))
+        .finally(() => { inFlight = false; });
     }, 250);
   }
 
